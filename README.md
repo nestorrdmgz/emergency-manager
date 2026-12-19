@@ -8,10 +8,11 @@ A Python command-line application for registering, tracking and managing emergen
 - Incident registration.
 - Incident listing.
 - Input validation and exception handling.
+- Incident search by ID.
+- Incident priority assignment.
 
 ## Upcoming Features
 
-- Priority assignment.
 - Incident status updates.
 - Incident deletion.
 - Incident statistics.
