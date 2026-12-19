@@ -39,6 +39,58 @@ def show_incidents(incidents):
         print("--------------------------------")
         print(f"Total de incidencias: {len(incidents)}")
 
+def find_incident(incidents, incident_id):
+    for incident in incidents:
+        if incident['id'] == incident_id:
+            return incident
+    return None
+
+def assign_priority(incidents):
+
+    if not incidents:
+        print("No hay incidencias registradas.")
+        return
+
+    print("======== ASIGNAR PRIORIDAD ========")
+    show_incidents(incidents)
+    
+    try:
+        incident_id = int(input("Seleccione el ID: "))
+    except ValueError:
+        print("Debes introducir un número.")
+        return
+    
+    incident = find_incident(incidents, incident_id)
+    
+    if incident is None:
+        print("La incidencia no existe")
+        return
+                
+    print(f"Incidencia seleccionada {incident['title']}")
+
+    priorities = ["Baja", "Media", "Alta", "Crítica"]
+    for index, prioritie in enumerate(priorities, start=1):
+        print(f"{index}. {prioritie}")
+
+    try:
+        priority = int(input("Selecciona una prioridad: "))
+    except ValueError:
+        print("Debes introducir un número.")
+        return
+
+    if not 1 <= priority <= len(priorities):
+        print("Prioridad incorrecta.")
+        return
+
+    incident['priority'] = priorities[priority - 1]
+    
+    print(f"✓ Prioridad actualizada a {incident['priority']}.")
+
+    
+
+
+    
+
 def main():
 
     incidents = []
@@ -54,18 +106,26 @@ def main():
 
         if option == 1:
             register_incident(incidents)
+
         elif option == 2:
             show_incidents(incidents)
+
         elif option == 3:
-            pass
+            assign_priority(incidents)
+            
+
         elif option == 4:
             pass
+
         elif option == 5:
             pass
+
         elif option == 6:
             pass
+
         elif option == 7:
             break
+
         else:
             print("\nSelección incorrecta")
 
