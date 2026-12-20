@@ -45,85 +45,89 @@ def find_incident(incidents, incident_id):
             return incident
     return None
 
-def assign_priority(incidents):
+
+def select_incident(incidents):
 
     if not incidents:
-        print("\nNo hay incidencias registradas.")
+        print("No hay incidencias registradas.")
         return
 
     show_incidents(incidents)
-    
+
     try:
         incident_id = int(input("Seleccione el ID: "))
     except ValueError:
         print("Debes introducir un número.")
-        return
-    
+        return 
+        
     incident = find_incident(incidents, incident_id)
-    
+        
     if incident is None:
-        print("La incidencia no existe")
+        print("La incidencia no existe.")
+        return None
+    
+    return incident
+
+
+
+def select_option(options, prompt):
+
+    for index, option in enumerate(options, start=1):
+        print(f"{index}. {option}")
+
+    try:
+        option = int(input(prompt))
+    except ValueError:
+        print("Debes introducir un número.")
+        return
+
+    if not 1 <= option <= len(options):
+            print("Opción incorrecta.")
+            return None
+
+    return options[option - 1]
+
+
+
+def assign_priority(incidents):
+
+    incident = select_incident(incidents)
+
+    if incident is None:
         return
                 
     print(f"Incidencia seleccionada: {incident['title']}")
 
     print("\n======== ASIGNAR PRIORIDAD ========")
     priorities = ["Baja", "Media", "Alta", "Crítica"]
-    for index, prioritie in enumerate(priorities, start=1):
-        print(f"{index}. {prioritie}")
+    priority = select_option(priorities, "Selecciona una prioridad: ")
 
-    try:
-        priority = int(input("Selecciona una prioridad: "))
-    except ValueError:
-        print("Debes introducir un número.")
-        return
+    if priority is None:
+        return None
 
-    if not 1 <= priority <= len(priorities):
-        print("Prioridad incorrecta.")
-        return
-
-    incident['priority'] = priorities[priority - 1]
+    incident['priority'] = priority
 
     print(f"✓ Prioridad actualizada a {incident['priority']}.")
 
 
 def update_status(incidents):
-    if not incidents:
-        print("\nNo hay incidencias registradas.")
-        return
-
-    show_incidents(incidents)
-
-    try:
-        incident_id = int(input("Selecciona un ID: "))
-    except ValueError:
-        print("\nDebes introducir un número.")
-        return
-
-    incident = find_incident(incidents, incident_id)
-
+    
+    incident = select_incident(incidents)
+    
     if incident is None:
-        print("La incidencia no existe.")
         return
 
     print(f"El estado de {incident['title']} es {incident['status']}")
 
     print("\n======== ASIGNAR ESTADO ========")
     statuses = ["Pendiente", "En curso", "Resuelta", "Cancelada"]
-    for index, status in enumerate(statuses, start=1):
-        print(f"{index}. {status}")
+    new_status = select_option(statuses, "Seleccciona un estado: ")
 
-    try:
-        new_status = int(input("Seleccciona un estado: "))
-    except ValueError:
-        print("\nDebes introducir un número.")
+    if new_status is None:
         return
 
-    if not 1 <= new_status <= len(statuses):
-        print("Estado incorrecto.")
-        return
 
-    incident['status'] = statuses[new_status - 1]
+    incident['status'] = new_status
         
     print(f"✓ Estado actualizado a {incident['status']}.")
     
