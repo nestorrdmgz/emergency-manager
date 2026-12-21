@@ -24,7 +24,7 @@ def register_incident(incidents,next_id):
     incidents.append(incident)
     next_id += 1
     print(f"\nIncidencia {incident['id']} registrada correctamente.\n")
-    
+
     return next_id
 
 def show_incidents(incidents):
@@ -192,7 +192,6 @@ def delete_incident(incidents):
 
     return
     
-
 def main():
 
     incidents = []
@@ -208,7 +207,7 @@ def main():
             continue
 
         if option == 1:
-            register_incident(incidents,next_id)
+            next_id = register_incident(incidents,next_id)
 
         elif option == 2:
             show_incidents(incidents)
