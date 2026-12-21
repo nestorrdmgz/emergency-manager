@@ -7,13 +7,13 @@ def print_menu():
         print(f"{index}. {option}")
     print("================================")
 
-def register_incident(incidents):
+def register_incident(incidents,next_id):
     title = input("Título: ")
     description = input("Descripción: ")
     location = input("Ubicación: ")
 
     incident = {
-        "id":len(incidents) + 1,
+        "id":next_id,
         "title":title,
         "description":description,
         "location":location,
@@ -22,7 +22,10 @@ def register_incident(incidents):
         }
 
     incidents.append(incident)
+    next_id += 1
     print(f"\nIncidencia {incident['id']} registrada correctamente.\n")
+    
+    return next_id
 
 def show_incidents(incidents):
     if not incidents:
@@ -167,12 +170,33 @@ def show_statistics(incidents):
 
     print(f"Porcentaje: {percentage:.2f}%")
 
-    
+def delete_incident(incidents):
+
+    incident = select_incident(incidents)
+
+    if incident is None:
+        return
+
+    print("======== ELIMINAR INCIDENCIA ========\n")
+    print(f"Incidencia seleccionada: {incident['title']}")
+
+    confirmation = input("¿Confirmas la eliminación? (S/N): ").lower().strip()
+
+    if confirmation == "s":
+        incidents.remove(incident)
+        print("✓ Incidencia eliminada correctamente.")
+    elif confirmation == "n":
+        print("Eliminación cancelada.")
+    else:
+        print("Opción incorrecta.")
+
+    return
     
 
 def main():
 
     incidents = []
+    next_id = 1
 
     while True:
         print_menu()
@@ -184,7 +208,7 @@ def main():
             continue
 
         if option == 1:
-            register_incident(incidents)
+            register_incident(incidents,next_id)
 
         elif option == 2:
             show_incidents(incidents)
@@ -199,7 +223,7 @@ def main():
             show_statistics(incidents)
 
         elif option == 6:
-            pass
+            delete_incident(incidents)
 
         elif option == 7:
             break
