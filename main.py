@@ -45,7 +45,6 @@ def find_incident(incidents, incident_id):
             return incident
     return None
 
-
 def select_incident(incidents):
 
     if not incidents:
@@ -68,8 +67,6 @@ def select_incident(incidents):
     
     return incident
 
-
-
 def select_option(options, prompt):
 
     for index, option in enumerate(options, start=1):
@@ -86,8 +83,6 @@ def select_option(options, prompt):
             return None
 
     return options[option - 1]
-
-
 
 def assign_priority(incidents):
 
@@ -109,7 +104,6 @@ def assign_priority(incidents):
 
     print(f"✓ Prioridad actualizada a {incident['priority']}.")
 
-
 def update_status(incidents):
     
     incident = select_incident(incidents)
@@ -130,6 +124,50 @@ def update_status(incidents):
     incident['status'] = new_status
         
     print(f"✓ Estado actualizado a {incident['status']}.")
+    
+def show_statistics(incidents):
+
+    if not incidents:
+        print("No hay incidencias registradas.")
+        return
+
+    status_counts = {
+        "Pendiente": 0,
+        "En curso": 0,
+        "Resuelta": 0,
+        "Cancelada": 0
+    }
+
+    priority_counts = {
+        "Sin asignar": 0,
+        "Baja": 0,
+        "Media": 0,
+        "Alta": 0,
+        "Crítica": 0
+    }
+
+    for incident in incidents:
+        status_counts[incident['status']] += 1
+        priority_counts[incident['priority']] += 1
+
+    print("\n======== ESTADÍSTICAS ========\n")
+    print(f"Total de incidencias: {len(incidents)}\n")
+    
+    print("\nIncidencias por estado:")
+
+    for status, count in status_counts.items():
+        print(f"{status}: {count}")
+
+    print("\nIncidencias por prioridad:")
+
+    for priority, count in priority_counts.items():
+        print(f"{priority}: {count}")
+
+    percentage = status_counts["Resuelta"] / len(incidents) * 100
+
+    print(f"Porcentaje: {percentage:.2f}%")
+
+    
     
 
 def main():
@@ -158,7 +196,7 @@ def main():
             update_status(incidents)
 
         elif option == 5:
-            pass
+            show_statistics(incidents)
 
         elif option == 6:
             pass
