@@ -5,18 +5,27 @@ A Python command-line application for registering, tracking and managing emergen
 ## Features
 
 - Interactive command-line menu.
-- Incident registration.
-- Incident listing.
+- Incident registration and listing.
+- Incident search by unique ID.
+- Priority assignment.
+- Incident status updates.
+- Statistics by status and priority.
+- Incident resolution percentage.
+- Incident deletion with confirmation.
+- Incremental unique IDs.
 - Input validation and exception handling.
-- Incident search by ID.
-- Incident priority assignment.
+- Reusable functions and modular code.
 
 ## Upcoming Features
 
-- Incident status updates.
-- Incident deletion.
-- Incident statistics.
 - JSON data persistence.
+- Incident timestamps.
+- Advanced search and filtering.
+- Report export to CSV.
+- Object-oriented programming.
+- SQLite database integration.
+- Automated testing.
+- Web interface.
 
 ## Getting Started
 
@@ -33,7 +42,7 @@ python3 main.py
 
 ## Project Status
 
-Under development.
+Under active development. All basic CLI operations are implemented. Data persistence is the next major milestone.
 
 ## Author
 
