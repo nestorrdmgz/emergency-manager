@@ -15,10 +15,14 @@ A Python command-line application for registering, tracking and managing emergen
 - Incremental unique IDs.
 - Input validation and exception handling.
 - Reusable functions and modular code.
+- Persistent data storage using JSON.
+- Automatic saving after data modifications.
+- Persistent incremental incident IDs.
+- Atomic file saving to protect data integrity.
+- File error and corrupted JSON handling.
 
 ## Upcoming Features
 
-- JSON data persistence.
 - Incident timestamps.
 - Advanced search and filtering.
 - Report export to CSV.

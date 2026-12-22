@@ -1,4 +1,5 @@
 import json
+import os
 
 def save_data(incidents, next_id):
 
@@ -7,8 +8,13 @@ def save_data(incidents, next_id):
         "incidents": incidents
     }
 
-    with open("data.json", "w", encoding="utf-8") as file:
-        json.dump(data, file, indent=4, ensure_ascii=False)
+    try:
+        with open("data.tmp", "w", encoding="utf-8") as file:
+            json.dump(data, file, indent=4, ensure_ascii=False)
+        os.replace("data.tmp", "data.json")
+    except OSError as error:
+        print(f"Error al guardar los datos: {error}")
+        raise
 
 def load_data():
     
@@ -23,6 +29,10 @@ def load_data():
 
     except FileNotFoundError:
         return [], 1
+
+    except json.JSONDecodeError:
+        print("El archivo de datos está dañado.")
+        raise
 
 
 def print_menu():
@@ -221,8 +231,7 @@ def delete_incident(incidents):
     
 def main():
 
-    incidents = []
-    next_id = 1
+    incidents, next_id = load_data()
 
     while True:
         print_menu()
@@ -235,21 +244,25 @@ def main():
 
         if option == 1:
             next_id = register_incident(incidents,next_id)
+            save_data(incidents, next_id)
 
         elif option == 2:
             show_incidents(incidents)
 
         elif option == 3:
             assign_priority(incidents)
+            save_data(incidents, next_id)
             
         elif option == 4:
             update_status(incidents)
+            save_data(incidents, next_id)
 
         elif option == 5:
             show_statistics(incidents)
 
         elif option == 6:
             delete_incident(incidents)
+            save_data(incidents, next_id)
 
         elif option == 7:
             break
