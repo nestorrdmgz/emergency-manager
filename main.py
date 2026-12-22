@@ -1,3 +1,4 @@
+from datetime import datetime
 import json
 import os
 
@@ -34,6 +35,8 @@ def load_data():
         print("El archivo de datos está dañado.")
         raise
 
+def get_current_datetime():
+    return datetime.now().isoformat(timespec="seconds")
 
 def print_menu():
     print("================================")
@@ -48,6 +51,7 @@ def register_incident(incidents,next_id):
     title = input("Título: ")
     description = input("Descripción: ")
     location = input("Ubicación: ")
+    datetime_now = get_current_datetime()
 
     incident = {
         "id":next_id,
@@ -55,7 +59,9 @@ def register_incident(incidents,next_id):
         "description":description,
         "location":location,
         "priority":"Sin asignar",
-        "status":"Pendiente"
+        "status":"Pendiente",
+        "created_at":datetime_now,
+        "updated_at":datetime_now
         }
 
     incidents.append(incident)
@@ -141,6 +147,7 @@ def assign_priority(incidents):
         return None
 
     incident['priority'] = priority
+    incident['updated_at'] = get_current_datetime()
 
     print(f"✓ Prioridad actualizada a {incident['priority']}.")
 
@@ -162,6 +169,7 @@ def update_status(incidents):
 
 
     incident['status'] = new_status
+    incident['updated_at'] = get_current_datetime()
         
     print(f"✓ Estado actualizado a {incident['status']}.")
     
