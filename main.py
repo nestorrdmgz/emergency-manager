@@ -1,3 +1,30 @@
+import json
+
+def save_data(incidents, next_id):
+
+    data = {
+        "next_id": next_id,
+        "incidents": incidents
+    }
+
+    with open("data.json", "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4, ensure_ascii=False)
+
+def load_data():
+    
+    try:
+        with open("data.json", "r", encoding="utf-8") as file:
+            data = json.load(file)
+
+            incidents = data['incidents']
+            next_id = data['next_id']
+
+            return incidents, next_id
+
+    except FileNotFoundError:
+        return [], 1
+
+
 def print_menu():
     print("================================")
     print("       EMERGENCY MANAGER")
