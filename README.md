@@ -20,10 +20,12 @@ A Python command-line application for registering, tracking and managing emergen
 - Persistent incremental incident IDs.
 - Atomic file saving to protect data integrity.
 - File error and corrupted JSON handling.
+- Incident creation and last modification timestamps.
+- ISO 8601 date storage and human-readable display.
+- Backward compatibility with older incident records.
 
 ## Upcoming Features
 
-- Incident timestamps.
 - Advanced search and filtering.
 - Report export to CSV.
 - Object-oriented programming.

@@ -38,6 +38,13 @@ def load_data():
 def get_current_datetime():
     return datetime.now().isoformat(timespec="seconds")
 
+def format_datetime(value):
+    if value is None:
+        return "No disponible"
+
+    date = datetime.fromisoformat(value)
+    return date.strftime("%d/%m/%Y %H:%M:%S")
+
 def print_menu():
     print("================================")
     print("       EMERGENCY MANAGER")
@@ -82,6 +89,8 @@ def show_incidents(incidents):
         print(f"Ubicación: {incident['location']}")
         print(f"Prioridad: {incident['priority']}")
         print(f"Estado: {incident['status']}")
+        print(f"Fecha de creación: {format_datetime(incident.get('created_at'))}")
+        print(f"Última modificación: {format_datetime(incident.get('updated_at'))}")
         print("--------------------------------")
     print(f"Total de incidencias: {len(incidents)}\n")
 
@@ -279,7 +288,5 @@ def main():
             print("\nSelección incorrecta")
 
 
-
 if __name__ == "__main__":
     main()
-
